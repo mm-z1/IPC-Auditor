@@ -40,3 +40,17 @@ The tool automatically suggests fixes for detected vulnerabilities:
 - Set android:exported="false" if external access is unnecessary.
 - Enforce custom signature-level permissions.
 - Validate and sanitize incoming Intent extras and URI data.
+
+---
+## 💻 Cross-Platform Support (Windows / Mac / Linux)
+This tool works on all major operating systems. 
+
+### For Windows Users:
+1. Install Python 3.
+2. Download `apktool.bat` and place it in your system PATH.
+3. Install ADB and add it to Environment Variables.
+4. Run: `python main.py --apk your_app.apk --mode full`
+
+### For Mac Users:
+1. Install Python 3 via Homebrew: `brew install python apktool android-platform-tools`
+2. Run: `python3 main.py --apk your_app.apk --mode full`

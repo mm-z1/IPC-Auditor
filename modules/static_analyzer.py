@@ -1,4 +1,4 @@
-import subprocess, xml.etree.ElementTree as ET
+import subprocess, xml.etree.ElementTree as ET, os, sys
 from pathlib import Path
 ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
 class StaticAnalyzer:
@@ -8,12 +8,14 @@ class StaticAnalyzer:
         self.decompiled_dir = self.workspace_dir / self.apk_path.stem
         self.manifest_path = self.decompiled_dir / "AndroidManifest.xml"
     def decompile(self):
-        if self.manifest_path.exists(): 
-            print(f"[*] Reusing existing decompiled output: {self.decompiled_dir}")
-            return True
+        if self.manifest_path.exists(): return True
         self.workspace_dir.mkdir(parents=True, exist_ok=True)
         print(f"[*] Decompiling {self.apk_path.name} ...")
-        subprocess.run(["apktool", "d", str(self.apk_path), "-o", str(self.decompiled_dir), "-f"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        
+        # Cross-Platform Support: Windows par apktool.bat use karein
+        apktool_cmd = "apktool.bat" if sys.platform == "win32" else "apktool"
+        
+        subprocess.run([apktool_cmd, "d", str(self.apk_path), "-o", str(self.decompiled_dir), "-f"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         return True
     def analyze(self):
         self.decompile()

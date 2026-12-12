@@ -1,0 +1,51 @@
+{
+    "target_app": "jakhar.aseem.diva",
+    "summary": {
+        "total_exposed": 4,
+        "tests": 0,
+        "vulns": 0
+    },
+    "static_findings": [
+        {
+            "package_name": "jakhar.aseem.diva",
+            "component_type": "activity",
+            "component_name": "jakhar.aseem.diva.MainActivity",
+            "exported_status": "true",
+            "permission": "NONE",
+            "unprotected": true,
+            "intent_actions": [],
+            "severity": "HIGH"
+        },
+        {
+            "package_name": "jakhar.aseem.diva",
+            "component_type": "activity",
+            "component_name": "jakhar.aseem.diva.APICredsActivity",
+            "exported_status": "true",
+            "permission": "NONE",
+            "unprotected": true,
+            "intent_actions": [],
+            "severity": "HIGH"
+        },
+        {
+            "package_name": "jakhar.aseem.diva",
+            "component_type": "activity",
+            "component_name": "jakhar.aseem.diva.APICreds2Activity",
+            "exported_status": "true",
+            "permission": "NONE",
+            "unprotected": true,
+            "intent_actions": [],
+            "severity": "HIGH"
+        },
+        {
+            "package_name": "jakhar.aseem.diva",
+            "component_type": "provider",
+            "component_name": "jakhar.aseem.diva.NotesProvider",
+            "exported_status": "true",
+            "permission": "NONE",
+            "unprotected": true,
+            "intent_actions": [],
+            "severity": "HIGH"
+        }
+    ],
+    "dynamic_findings": []
+}
